@@ -11,9 +11,9 @@ describe('who gets the opening', () => {
   const mode = (o: Partial<Parameters<typeof choose>[0]>) => choose({ force: null, hash: '', arrival: 'navigate', ...o }).mode;
   it('plays when the site is opened, refreshed or restored', () => { for (const arrival of ['navigate', 'reload', 'back_forward']) expect(mode({ arrival })).toBe('play'); });
   it('plays on a refresh even after someone jumped to the menu', () => expect(mode({ hash: '#menu', arrival: 'reload' })).toBe('play'));
-  it('stays out of the way of a link to a part of the page', () => { for (const hash of ['#menu', '#boxes', '#find']) expect(mode({ hash })).toBe('still'); expect(mode({ hash: '#other' })).toBe('play'); });
+  it('stays out of the way of a link to a part of the page', () => { for (const hash of ['#menu', '#case', '#boxes', '#find']) expect(mode({ hash })).toBe('still'); expect(mode({ hash: '#other' })).toBe('play'); });
   it('follows the address', () => { expect(mode({ force: 'skip' })).toBe('still'); expect(mode({ force: 'play', hash: '#menu' })).toBe('play'); });
-  it('uses the same rules in the page head', () => { const gate = readFileSync('src/components/Gate.astro', 'utf8'); for (const part of ['#(menu|boxes|find)$', "=== 'navigate'", 'the link goes to a part of the page', 'the address says skip']) expect(gate).toContain(part); });
+  it('uses the same rules in the page head', () => { const gate = readFileSync('src/components/Gate.astro', 'utf8'); for (const part of ['#(menu|case|boxes|find)$', "=== 'navigate'", 'the link goes to a part of the page', 'the address says skip']) expect(gate).toContain(part); });
   it('has no rule about device settings', () => { for (const f of ['src/opening/visit.ts', 'src/components/Gate.astro']) expect(readFileSync(f, 'utf8')).not.toMatch(/prefers-reduced-motion|saveData/); });
 });
 

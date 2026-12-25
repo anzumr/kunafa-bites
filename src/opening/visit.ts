@@ -7,6 +7,6 @@ export type Choice = { mode: 'play' | 'still'; /** Shown in the review bar (?deb
 export function choose(o: { force: string | null; hash: string; arrival: string }): Choice {
   if (o.force === 'play') return { mode: 'play', why: '' };
   if (o.force === 'skip') return { mode: 'still', why: 'the address says skip' };
-  if (o.arrival === 'navigate' && /^#(menu|boxes|find)$/.test(o.hash)) return { mode: 'still', why: 'the link goes to a part of the page' };
+  if (o.arrival === 'navigate' && /^#(menu|case|boxes|find)$/.test(o.hash)) return { mode: 'still', why: 'the link goes to a part of the page' };
   return { mode: 'play', why: '' };
 }

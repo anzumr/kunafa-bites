@@ -1,8 +1,10 @@
 import { start as opening } from './opening/boot';
 import { mount as review } from './opening/debug';
 import { start as counter } from './components/counter';
+import { start as film } from './components/film';
 import { start as street } from './components/street';
 
+film();
 if (/[?&]debug\b/.test(location.search)) review();
 opening().then(() => { counter(); return street(); }).catch(e => console.error(e)); // the still pictures stay if this fails
 

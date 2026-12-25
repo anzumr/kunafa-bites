@@ -1,0 +1,21 @@
+---
+/** What is in the lit case under the window, beside the video of the truck at work. */
+import { getImage } from 'astro:assets';
+import cover from '../assets/food/video-cover.webp';
+import video from '../assets/video/truck.mp4';
+import { alsoAsk, inTheCase } from '../config/menu';
+import { site } from '../config/site';
+import Food from './Food.astro';
+const still = site.film && (await getImage({ src: cover, width: 720, quality: 76 }));
+---
+<section class="case" id="case" aria-labelledby="case-title">
+  <div class:list={['wrap', still && 'filmed']}>
+    <div class="top"><h2 id="case-title">In the window</h2><p class="lead">{alsoAsk}</p></div>
+    {site.film && still && <figure class="film" id="film">
+      <video src={video} poster={still.src} width="720" height="1280" preload="none" controls playsinline aria-label="Video: kunafa being made and served at the truck"></video>
+      <button type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.500v17l14-8.500z" fill="currentColor" /></svg><span>Watch it being made</span><small>{site.film.length}</small></button>
+      {site.film.by && <figcaption>Video by {site.film.by}</figcaption>}
+    </figure>}
+    <ul>{inTheCase.map(i => <li><Food pic={i.pic} sizes="(max-width: 900px) 45vw, 300px" /><h3>{i.name}</h3><p>{i.text}</p></li>)}</ul>
+  </div>
+</section>

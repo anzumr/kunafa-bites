@@ -42,18 +42,24 @@ test('if the artwork cannot be drawn: a still picture, not a blank sky', async (
   await page.addInitScript(() => { HTMLImageElement.prototype.decode = () => Promise.reject(new Error('no pictures')); }); await page.goto('/'); await state(page, 'done', 8000);
   expect((await events(page)).map(e => e.name)).toContain('error'); await expect(page.locator('.poster img')).toBeVisible(); await usable(page);
 });
-test.describe('without JavaScript', () => { test.use({ javaScriptEnabled: false }); test('everything is there', async ({ page }) => { await page.goto('/'); await expect(page.locator('.poster img')).toBeVisible(); await usable(page); for (const n of ['Baklava', 'Dubai chocolate', 'Pistachio Lovers']) await expect(page.getByRole('heading', { name: n })).toBeAttached(); }); });
+test.describe('without JavaScript', () => { test.use({ javaScriptEnabled: false }); test('everything is there', async ({ page }) => { await page.goto('/'); await expect(page.locator('.poster img')).toBeVisible(); await usable(page); await expect(page.locator('#film video')).toHaveJSProperty('controls', true); for (const n of ['Dubai chocolate', 'Bird nests', 'Pistachio Lovers']) await expect(page.getByRole('heading', { name: n })).toBeAttached(); }); });
 
 test('sauce and ice cream change what to say, by mouse and keyboard', async ({ page }) => {
-  await page.goto('/?intro=skip'); await state(page, 'done'); const line = page.locator('#order-line'); await expect(line).toHaveText(/just as it is/);
-  await page.getByRole('radio', { name: 'Nutella' }).check(); await expect(line).toHaveText('One Nablus kunafa with Nutella sauce, please.'); await page.keyboard.press('ArrowRight'); await expect(line).toHaveText(/Oreo/);
-  await page.getByRole('checkbox', { name: 'Add ice cream' }).check(); await expect(line).toHaveText('One Nablus kunafa with Oreo sauce and ice cream, please.');
+  await page.goto('/?intro=skip'); await state(page, 'done'); const line = page.locator('#order-line'); await expect(line).toHaveText('One crispy Nablus kunafa, please.'); await page.getByRole('radio', { name: 'Cream' }).check();
+  await page.getByRole('radio', { name: 'Nutella' }).check(); await expect(line).toHaveText('One cream Nablus kunafa with Nutella sauce, please.'); await page.keyboard.press('ArrowRight'); await expect(line).toHaveText(/Oreo/);
+  await page.getByRole('checkbox', { name: 'Ice cream' }).check(); await expect(line).toHaveText('One cream Nablus kunafa with Oreo sauce and ice cream, please.');
 });
 test('every price on the page is read out with its item', async ({ page }) => { await page.goto('/?intro=skip'); await expect(page.locator('.items li').filter({ hasText: 'Tres leches' })).toContainText('Price: $10 or $5'); await expect(page.locator('.price')).toHaveCount(10); });
 test('directions, ordering and calling go to the right places', async ({ page }) => {
   await page.goto('/?intro=skip'); await expect(page.getByRole('link', { name: 'Get directions' })).toHaveAttribute('href', /google\.com\/maps\/search/); await expect(page.getByRole('link', { name: 'Order on Grubhub' })).toHaveAttribute('href', site.order!.href);
   for (const a of await page.locator('a[href^="tel:"]').all()) expect(await a.getAttribute('href')).toBe(telHref(site.phone!));
   for (const id of await page.locator('a[href^="#"]').evaluateAll(as => as.map(a => a.getAttribute('href')!))) await expect(page.locator(id)).toHaveCount(1);
+});
+test('links to Instagram and TikTok, without tracking codes', async ({ page }) => {
+  await page.goto('/?intro=skip'); for (const s of site.social) { const all = page.locator(`a[href="${s.href}"]`); await expect(all).toHaveCount(2); await expect(page.locator('#find').getByRole('link', { name: s.handle })).toBeAttached(); await expect(page.locator('footer').getByRole('link', { name: `Kunafa Bites on ${s.name}` })).toBeAttached(); }
+});
+test('every photo on the page loads', async ({ page }) => {
+  await page.goto('/?intro=skip'); const pics = page.locator('main img[src*="_astro"]'); expect(await pics.count()).toBeGreaterThan(20); for (const p of await pics.all()) { await p.scrollIntoViewIfNeeded(); await expect.poll(() => p.evaluate(i => (i as HTMLImageElement).naturalWidth)).toBeGreaterThan(50); }
 });
 test('the awning with the links comes down only after the mural', async ({ page }) => {
   await page.goto('/?intro=skip'); await state(page, 'done'); await expect(page.locator('#awning')).toBeHidden(); await page.evaluate(() => scrollTo({ top: innerHeight * 1.2, behavior: 'instant' })); await expect(page.locator('#awning')).toBeVisible();
@@ -64,7 +70,9 @@ for (const [w, h] of [[320, 568], [360, 640], [390, 760], [600, 900], [768, 1024
     return { wide: document.documentElement.scrollWidth - W, out: [...document.querySelectorAll('h2,h3,p,a,dd,b,label,.dish')].filter(e => seen(e) && (e.getBoundingClientRect().left < -9 || e.getBoundingClientRect().right > W + 9)).map(e => e.textContent!.trim().slice(0, 30)), small: [...document.querySelectorAll('a.btn,label,.awning a')].filter(e => (e as HTMLElement).offsetHeight < 44).map(e => e.textContent), cut: [...document.querySelectorAll('.btn,h3,b')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.textContent) }; });
   expect(r).toEqual({ wide: 0, out: [], small: [], cut: [] });
 });
-test('a first visit stays light', async ({ page }) => {
-  let bytes = 0; page.on('response', async r => { try { bytes += (await r.body()).length; } catch { /* redirects have no body */ } }); await page.goto('/'); await state(page, 'playing'); await page.waitForTimeout(500); expect(bytes).toBeLessThan(500_000);
+test('a first visit stays light, and the video waits until it is played', async ({ page }) => {
+  let bytes = 0, video = 0; page.on('request', r => { if (/\.mp4/.test(r.url())) video++; }); page.on('response', async r => { try { bytes += (await r.body()).length; } catch { /* redirects have no body */ } }); await page.goto('/'); await state(page, 'playing'); await page.waitForTimeout(500); expect(bytes).toBeLessThan(900_000); await page.keyboard.press('Escape');
+  const film = page.locator('#film'); await film.scrollIntoViewIfNeeded(); await page.waitForTimeout(600); expect(video).toBe(0);
+  await film.getByRole('button', { name: /Watch it being made/ }).click(); await expect.poll(() => video).toBeGreaterThan(0); await expect(film.locator('video')).toHaveJSProperty('controls', true); await expect(film.getByRole('button')).toHaveCount(0);
 });
 test('search engines are kept out until the owner launches it', async ({ page }) => { await page.goto('/'); await expect(page.locator('meta[name=robots]')).toHaveCount(site.launched ? 0 : 1); });

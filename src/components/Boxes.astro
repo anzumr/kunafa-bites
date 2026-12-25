@@ -1,14 +1,13 @@
 ---
-import { platter } from '../art/desserts.js';
 import { boxes } from '../config/menu';
 import { site, telHref } from '../config/site';
-const size = (rings: number) => 40 + rings * 23 + 14, biggest = size(boxes.at(-1)!.rings);
+import Food from './Food.astro';
 ---
 <section class="boxes" id="boxes" aria-labelledby="boxes-title">
-  <svg class="edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0V62C200,12 420,2 640,36C900,74 1140,86 1440,22V0Z" fill="#6a35dc" /><path d="M0,60C200,10 420,0 640,34C900,72 1140,84 1440,20V64C1260,92 1060,108 800,86C560,66 260,50 0,96Z" fill="#3f6b1d" /></svg>
+  <svg class="edge" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0,0V62C200,12 420,2 640,36C900,74 1140,86 1440,22V0Z" fill="#45cbf1" /><path d="M0,60C200,10 420,0 640,34C900,72 1140,84 1440,20V64C1260,92 1060,108 800,86C560,66 260,50 0,96Z" fill="#3f6b1d" /></svg>
   <div class="wrap">
     <div class="words"><h2 id="boxes-title">Big group?</h2><p class="lead">Take home a party platter or a gift box, small, medium or large.</p>
       {site.phone && <a class="btn first" href={telHref(site.phone)}>Call {site.phone}</a>}</div>
-    <ul>{boxes.map(b => <li style={{ '--share': size(b.rings) / biggest }}><svg viewBox={[-1, -1, 2, 2].map(v => v * size(b.rings)).join(' ')} aria-hidden="true" set:html={platter(b.rings)} /><h3>{b.name}</h3></li>)}</ul>
+    <ul>{boxes.map(b => <li style={{ '--share': b.share }}><Food pic={b.pic} sizes="(max-width: 900px) 33vw, 290px" /><h3>{b.name}</h3></li>)}</ul>
   </div>
 </section>

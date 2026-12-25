@@ -13,6 +13,10 @@ export type Site = {
   hours: { open: number; close: number } | null;
   order: { label: string; href: string } | null;
   press: { text: string; href: string } | null;
+  /** Plain profile addresses: no tracking codes after the name. */
+  social: { name: 'Instagram' | 'TikTok'; handle: string; href: string }[];
+  /** The video in src/assets/video/truck.mp4. `by` is credited under it. */
+  film: { by: string | null; length: string } | null;
 };
 
 export const site: Site = {
@@ -27,6 +31,11 @@ export const site: Site = {
   hours: { open: 12, close: 24 }, // Grubhub's pickup hours; The Infatuation also says until midnight
   order: { label: 'Order on Grubhub', href: 'https://www.grubhub.com/restaurant/kunafa-bites-22-11-31st-street-astoria/15033720' },
   press: { text: 'One of The Infatuation’s best new dishes in NYC, 2026', href: 'https://www.theinfatuation.com/new-york/guides/best-new-dishes-nyc-2026' },
+  social: [
+    { name: 'Instagram', handle: '@kunafabites2025', href: 'https://www.instagram.com/kunafabites2025/' },
+    { name: 'TikTok', handle: '@kunafa.bites', href: 'https://www.tiktok.com/@kunafa.bites' },
+  ],
+  film: { by: null, length: '0:57' }, // find out who filmed it and credit them here
 };
 
 const clock = (h: number) => (h % 24 === 0 ? 'midnight' : h === 12 ? 'noon' : `${h % 12} ${h < 12 ? 'AM' : 'PM'}`);
@@ -41,6 +50,7 @@ export const business = (s: Site) => {
   return {
     '@context': 'https://schema.org', '@type': 'FoodEstablishment', name: s.name, slogan: s.tagline, servesCuisine: ['Palestinian', 'Middle Eastern', 'Desserts'],
     ...(s.phone && { telephone: telHref(s.phone).slice(4) }),
+    ...(s.social.length && { sameAs: s.social.map(p => p.href) }),
     ...(s.spot && { address: { '@type': 'PostalAddress', streetAddress: s.spot.split(',')[0], addressLocality, addressRegion, postalCode, addressCountry: 'US' } }),
   };
 };

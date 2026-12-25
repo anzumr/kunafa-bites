@@ -1,0 +1,11 @@
+---
+/** Links to the truck's profiles: with their names, or as icons only. */
+import { site } from '../config/site';
+interface Props { icons?: boolean }
+const { icons = false } = Astro.props;
+const marks = {
+  Instagram: '<rect x="2.6" y="2.600" width="18.800" height="18.800" rx="5.400" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="12" cy="12" r="4.300" fill="none" stroke="currentColor" stroke-width="2.200"/><circle cx="17.300" cy="6.700" r="1.350" fill="currentColor"/>',
+  TikTok: '<path d="M16.100 1.500c.35 2.700 1.950 4.500 4.650 4.700v3.550c-1.700.05-3.250-.45-4.600-1.350v6.950c0 5.100-5 8.150-9.150 6.150-4.350-2.100-4.700-8.500-.6-11.050 1.300-.8 2.700-1.050 4.200-.85v3.700c-2.050-.55-3.650.65-3.700 2.350-.05 1.750 1.550 2.950 3.150 2.550 1.400-.35 2.100-1.450 2.100-3.050V1.500z" fill="currentColor"/>',
+};
+---
+<ul class:list={['social', icons && 'icons']}>{site.social.map(s => <li><a href={s.href} aria-label={icons ? `${site.name} on ${s.name}` : undefined}><svg viewBox="0 0 24 24" aria-hidden="true" set:html={marks[s.name]} />{!icons && <span><span class="sr">{s.name}: </span>{s.handle}</span>}</a></li>)}</ul>

@@ -1,20 +1,20 @@
 ---
-import { desserts } from '../art/desserts.js';
-import { alsoAsk, combos, items } from '../config/menu';
+import { combos, items } from '../config/menu';
+import Food from './Food.astro';
 import Price from './Price.astro';
-const draw = desserts as Record<string, () => string>;
+const [big, ...rest] = combos;
 ---
 <section class="board" id="menu" aria-labelledby="menu-title">
   <svg class="star" viewBox="-100 -100 200 200" aria-hidden="true"><path d="M0,-84L24,-30L82,-24L38,14L52,72L0,42L-52,72L-38,14L-82,-24L-24,-30Z" fill="currentColor" stroke="currentColor" stroke-width="22" stroke-linejoin="round" /></svg>
   <div class="wrap">
     <h2 id="menu-title">On the board</h2>
     <ul class="items">
-      {items.map(i => <li><svg viewBox="-116 -84 232 176" aria-hidden="true" set:html={draw[i.pic]()} /><div><h3>{i.name}</h3><p>{i.text}</p></div><Price cents={i.cents} who={i.who} /></li>)}
+      {items.map(i => <li><Food pic={i.pic} sizes="(max-width: 620px) 120px, 240px" /><div><h3>{i.name}</h3><p>{i.text}</p></div><Price cents={i.cents} who={i.who} /></li>)}
     </ul>
     <h2 class="small">Combos</h2>
     <ul class="combos">
-      {combos.map(i => <li><svg viewBox="-130 -108 260 200" aria-hidden="true" set:html={draw[i.pic]()} /><div class="tag"><div><h3>{i.name}</h3><p>{i.text}</p></div><Price cents={i.cents} who={i.who} /></div></li>)}
+      <li class="big"><Food pic={big.pic} sizes="(max-width: 900px) 100vw, 680px" alt="Kunafa topped with ice cream and pistachio in its box, next to a tall chocolate shake" /><div class="tag"><div><h3>{big.name}</h3><p>{big.text}</p></div><Price cents={big.cents} who={big.who} /></div></li>
+      {rest.map(i => <li><Food pic={i.pic} sizes="280px" /><div class="tag"><div><h3>{i.name}</h3><p>{i.text}</p></div><Price cents={i.cents} who={i.who} /></div></li>)}
     </ul>
-    <p class="also">{alsoAsk}</p>
   </div>
 </section>

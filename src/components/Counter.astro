@@ -2,6 +2,7 @@
 import { medallion } from '../art/things.js';
 import { orderLine, sauces, star } from '../config/menu';
 import { site } from '../config/site';
+import Food from './Food.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const roof = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 88">${`<g transform="translate(160,44) scale(.98)">${medallion(1)}</g>`}<path d="M0,0C8,30 8,58 0,88M320,0C312,30 312,58 320,88" fill="none" stroke="#d5753a" stroke-width="4"/></svg>`;
 const uri = (s: string) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
@@ -16,19 +17,25 @@ const uri = (s: string) => `url("data:image/svg+xml,${encodeURIComponent(s)}")`;
       <p>{star.text}</p>
       {site.press && <p><a href={site.press.href}>{site.press.text}</a></p>}
     </div>
-    <div class="dish" id="dish"><img src={`${base}/kunafa.webp`} alt="A round kunafa with a slice lifting out of it, trailing melted cheese" width="1400" height="1000" loading="lazy" /><canvas aria-hidden="true"></canvas></div>
+    <Food pic="pull" class="pull" sizes="(max-width: 900px) 100vw, 50vw" alt="A forkful of kunafa lifted from the tin, trailing long strands of melted cheese, in front of the truck’s painted side" />
   </div>
   <div class="plank" aria-hidden="true"></div>
   <div class="front">
+    <h3>Make it yours</h3>
+    <div class="dish" id="dish"><img src={`${base}/kunafa.webp`} alt="" width="1400" height="1000" loading="lazy" /><canvas aria-hidden="true"></canvas></div>
     <form class="toppings" id="toppings">
-      <fieldset><legend>Pick a sauce</legend>
-        <div class="sauces">
+      <fieldset class="styles"><legend>Crispy, soft or cream</legend>
+        <div class="row">{star.styles.map((s, i) => <label><input type="radio" name="style" value={s} checked={i === 0} /><Food pic={s.toLowerCase()} sizes="110px" /><span>{s}</span></label>)}</div>
+        <p>{star.sizes}</p>
+      </fieldset>
+      <fieldset><legend>Sauce and ice cream</legend>
+        <div class="row sauces">
           <label class="none"><input type="radio" name="sauce" value="" checked /><i></i><span>None</span></label>
           {sauces.map(s => <label class={s.id}><input type="radio" name="sauce" value={s.id} /><i></i><span>{s.name}</span></label>)}
+          <label class="ice"><input type="checkbox" name="ice" /><i></i><span>Ice cream</span></label>
         </div>
       </fieldset>
-      <label class="ice"><input type="checkbox" name="ice" /><i></i><span>Add ice cream</span></label>
+      <p class="say">At the window, say: <strong id="order-line" aria-live="polite">{orderLine(star.styles[0], null, false)}</strong></p>
     </form>
-    <p class="say">At the window, say: <strong id="order-line" aria-live="polite">{orderLine(null, false)}</strong></p>
   </div>
 </section>

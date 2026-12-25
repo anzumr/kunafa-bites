@@ -1,0 +1,11 @@
+---
+/** A food photo from src/assets/food, in the sizes the page needs. `sizes` says how wide it is shown. */
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+interface Props { pic: string; sizes: string; alt?: string; class?: string }
+const { pic, sizes, alt = '', class: cls } = Astro.props;
+const all = import.meta.glob<ImageMetadata>('../assets/food/*.webp', { eager: true, import: 'default' });
+const src = all[`../assets/food/${pic}.webp`];
+if (!src) throw new Error(`No photo called ${pic} in src/assets/food`);
+---
+<Image src={src} alt={alt} class={cls} widths={[240, 420, 640, 960, 1400].filter(w => w < src.width).concat(src.width)} sizes={sizes} loading="lazy" decoding="async" quality={80} />

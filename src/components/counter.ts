@@ -17,7 +17,7 @@ function turn(d: Dial, to: number, ms: number) {
 export function start() {
   const box = document.getElementById('dish'); if (!box) return;
   const canvas = box.querySelector('canvas')!, form = document.querySelector<HTMLFormElement>('#toppings')!, line = document.getElementById('order-line')!;
-  let sauce: string | null = null, order = 0;
+  let sauce: string | null = null, order = 0; const asked: { sauce: string | null; scoop: boolean } = { sauce: null, scoop: false };
   async function serve(next: string | null, scoop: boolean) {
     const mine = ++order, current = () => mine === order;
     if (read('lift') > 0.02) await turn('lift', 0, 420);
@@ -35,7 +35,7 @@ export function start() {
   box.dataset.live = '';
   form.addEventListener('change', () => {
     const data = new FormData(form), id = String(data.get('sauce') || ''), scoop = data.has('ice');
-    line.textContent = orderLine(sauces.find(s => s.id === id)?.name ?? null, scoop); serve(id || null, scoop);
+    line.textContent = orderLine(String(data.get('style')), sauces.find(s => s.id === id)?.name ?? null, scoop); if ((id || null) !== asked.sauce || scoop !== asked.scoop) serve(asked.sauce = id || null, asked.scoop = scoop);
   });
   canvas.addEventListener('click', () => { const now = sauce; turn('lift', 0, 420).then(() => { if (sauce === now) turn('lift', 0.94, 1150); }); });
 }
