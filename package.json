@@ -1,0 +1,27 @@
+{
+  "name": "kunafa-bites",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro check && astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "stills": "node tools/stills.mjs",
+    "demo": "node tools/demo.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/baloo-bhaijaan-2": "^5.2.5",
+    "@fontsource/rakkas": "^5.2.5",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.12",
+    "d3-delaunay": "^6.0.4",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

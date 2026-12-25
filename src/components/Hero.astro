@@ -1,0 +1,18 @@
+---
+import { poppies } from '../art/things.js';
+import { capital, site, times } from '../config/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const lines = [site.spot && `On ${site.spot}.`, site.hours && `${capital(times(site.hours))}.`].filter(Boolean);
+---
+<section class="hero" id="hero">
+  <h1 class="sr">{site.name}</h1>
+  <canvas id="mural" data-tagline={site.tagline} role="img" aria-label="The mural on the Kunafa Bites truck: neighbors walk an orange path from a golden dome to a dessert cart, and its steam turns the day into a New York night"></canvas>
+  <picture class="poster"><source media="(max-aspect-ratio: 1/1)" srcset={`${base}/poster-tall.webp`} /><img src={`${base}/poster-wide.webp`} alt="" loading="lazy" /></picture>
+  <div class="hill" id="hill">
+    <svg class="crest" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0,70C240,10 520,0 760,26C1020,54 1240,20 1440,44V90H0Z" fill="#5da52e" /><path d="M0,86C260,34 520,22 780,48C1040,72 1260,44 1440,66V90H0Z" fill="#2e4a17" /></svg>
+    <svg class="flowers left" viewBox="-24 -30 300 160" aria-hidden="true" set:html={poppies(12, 250, 90, 15)} />
+    <svg class="flowers right" viewBox="-24 -30 300 160" aria-hidden="true" set:html={poppies(23, 250, 90, 15)} />
+    <div class="doors"><a class="btn first" href="#menu">See the menu</a><a class="btn" href="#find">Find the truck</a></div>
+    {lines.length > 0 && <p>{lines.map(l => <><span>{l}</span>{' '}</>)}</p>}
+  </div>
+</section>

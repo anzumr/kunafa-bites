@@ -1,0 +1,41 @@
+---
+import '../styles/global.css';
+import { arabesque } from '../art/things.js';
+import displayFont from '../assets/fonts/rakkas.woff2?url';
+import textFont from '../assets/fonts/baloo-500.woff2?url';
+import Awning from '../components/Awning.astro';
+import Board from '../components/Board.astro';
+import Boxes from '../components/Boxes.astro';
+import Counter from '../components/Counter.astro';
+import Find from '../components/Find.astro';
+import Gate from '../components/Gate.astro';
+import Hero from '../components/Hero.astro';
+import { business, site } from '../config/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, ''), abs = (p: string) => (Astro.site ? new URL(base + p, Astro.site).href : base + p);
+const title = `${site.name}: kunafa, baklava and Dubai chocolate in Astoria, Queens`;
+const about = 'Hot, cheesy Nablus kunafa made to order from a painted truck on 31st St in Astoria, with baklava, tres leches, basbousa and Dubai chocolate.';
+const tile = `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><g fill="none" stroke="#000" stroke-width="3.4">${arabesque()}</g></svg>`)}")`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={about} />
+    <meta name="theme-color" content="#22b3e6" />
+    {!site.launched && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" /><meta property="og:title" content={title} /><meta property="og:description" content={about} /><meta property="og:image" content={abs('/share.jpg')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href={`${base}/favicon.png`} type="image/png" />
+    <link rel="preload" as="font" type="font/woff2" href={displayFont} crossorigin /><link rel="preload" as="font" type="font/woff2" href={textFont} crossorigin />
+    <Gate />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(business(site)).replace(/</g, '\\u003c')} />
+  </head>
+  <body style={{ '--tile': tile }}>
+    <Awning />
+    <main><Hero /><Counter /><Board /><Boxes /><Find /></main>
+    <footer><div class="wrap"><p class="brand">{site.name}</p><p>{site.tagline}</p></div></footer>
+    <script>import '../main';</script>
+  </body>
+</html>

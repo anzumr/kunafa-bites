@@ -1,0 +1,11 @@
+---
+/** A price on a balloon, held by one of the mural's neighbors, as on the truck's board. */
+import { standing } from '../art/walkers.js';
+import { money } from '../config/menu';
+interface Props { cents: number[]; who: string }
+const { cents, who } = Astro.props;
+---
+{cents.length > 0 && <div class:list={['price', cents.length > 1 && 'two']}>
+  <p><span class="sr">Price: </span>{cents.map((c, i) => <>{i > 0 && <span class="sr"> or </span>}<b>{money(c)}</b></>)}</p>
+  <svg viewBox="-60 -262 120 272" aria-hidden="true"><path d={cents.length > 1 ? 'M34,-96C34,-170 6,-200 -30,-262M34,-96C38,-170 34,-210 40,-262' : 'M34,-96C38,-160 8,-200 0,-262'} fill="none" stroke="#e1d1ff" stroke-width="4" /><g set:html={standing(who)} /></svg>
+</div>}

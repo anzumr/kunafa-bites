@@ -1,0 +1,11 @@
+{/* Decides, before first paint, whether the opening plays: the same rules as choose() in opening/visit.ts.
+    If the page's script never takes over within 5 seconds, the still picture is shown instead of an empty sky. */}
+<script is:inline>
+  (function () {
+    var r = document.documentElement, q = location.search, nav = performance.getEntriesByType('navigation')[0], how = nav ? nav.type : 'navigate';
+    var why = /[?&]intro=play\b/.test(q) ? '' : /[?&]intro=skip\b/.test(q) ? 'the address says skip'
+      : how === 'navigate' && /^#(menu|boxes|find)$/.test(location.hash) ? 'the link goes to a part of the page' : '';
+    r.dataset.intro = why ? 'still' : 'play'; r.dataset.why = why; r.dataset.state = 'loading';
+    setTimeout(function () { if (r.dataset.state === 'loading') { r.dataset.intro = 'failed'; r.dataset.state = 'done'; } }, 5000);
+  })();
+</script>

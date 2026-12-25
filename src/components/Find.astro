@@ -1,0 +1,18 @@
+---
+import { capital, mapHref, site, telHref, times } from '../config/site';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<section class="find" id="find" aria-labelledby="find-title">
+  <div class="street" id="street"><img src={`${base}/street.webp`} alt="" loading="lazy" /><canvas role="img" aria-label="The Kunafa Bites truck, painted with its mural, parked under the elevated train on 31st Street"></canvas></div>
+  <div class="road">
+    <div class="wrap">
+      <h2 id="find-title">Find the truck</h2>
+      <dl>
+        {site.spot && <div><dt>Where</dt><dd>{site.spot}<br />{site.city}{site.subway && <><br />{site.subway}</>}</dd></div>}
+        {site.hours && <div><dt>When</dt><dd>{capital(times(site.hours))}</dd></div>}
+        {site.phone && <div><dt>Call</dt><dd><a href={telHref(site.phone)}>{site.phone}</a></dd></div>}
+      </dl>
+      <div class="doors"><a class="btn first" href={mapHref(site)}>Get directions</a>{site.order && <a class="btn" href={site.order.href}>{site.order.label}</a>}</div>
+    </div>
+  </div>
+</section>

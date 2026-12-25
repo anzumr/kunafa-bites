@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kunafa Bites openings</title>
+<meta name="claude:search" content="Three animated openings for the Kunafa Bites food truck website, drawn in the style of the truck's mural: Walk to the cart, Follow the steam, and The truck pulls up. Switch between them, replay, scrub through the timeline and check the phone view. An animation comparison, storyboard or intro preview.">
+<style>
+@font-face{font-family:Rakkas;src:url(fonts/rakkas.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Baloo;src:url(fonts/baloo.woff2) format("woff2");font-weight:600;font-display:swap}
+:root{color-scheme:light;--sky:#45cbf1;--maroon:#5f1020;--deep:#3a0811;--orange:#ff8408;--gold:#ffc42e;--cream:#fff3cf}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{display:grid;grid-template-rows:minmax(0,1fr) auto;background:var(--deep);color:var(--cream);font:600 16px/1.25 Baloo,system-ui,sans-serif;overflow:hidden}
+#stage{position:relative;width:100%;height:100%;background:var(--sky);overflow:hidden}
+.phone main{display:grid;place-items:center;padding:14px}
+.phone #stage{width:auto;height:100%;aspect-ratio:390/844;max-width:100%;border-radius:26px;outline:8px solid #16080c}
+main{min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#load{position:absolute;inset:auto 10% 46%;height:10px;border-radius:9px;background:linear-gradient(90deg,var(--maroon) var(--p,0%),#ffffff80 0);text-align:center}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+footer{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px 22px;align-items:center;padding:12px max(16px,env(safe-area-inset-right)) 14px max(16px,env(safe-area-inset-left));background:var(--maroon)}
+#tabs{display:flex;gap:8px}
+button{font:inherit;color:inherit;background:var(--deep);border:0;border-radius:8px;min-height:46px;padding:4px 16px 2px;cursor:pointer;white-space:nowrap}
+button:hover{background:#7d1a2e}
+button b{font:400 21px/1 Rakkas,Georgia,serif;margin-right:9px;color:var(--gold)}
+button[aria-pressed=true]{background:var(--orange);color:#2a0710}
+button[aria-pressed=true] b{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.time{display:grid;gap:3px}
+#beat{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#seek{appearance:none;-webkit-appearance:none;width:100%;height:24px;margin:0;background:none;cursor:pointer}
+#seek::-webkit-slider-runnable-track{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--deep) 0)}
+#seek::-moz-range-track{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--gold) var(--p,0%),var(--deep) 0)}
+#seek::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-6.5px;border-radius:50%;background:var(--cream)}
+#seek::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--cream)}
+.act{display:flex;gap:8px}
+#play{min-width:92px;background:var(--gold);color:#2a0710}
+@media(max-width:1020px){footer{grid-template-columns:minmax(0,1fr) auto}#tabs{grid-column:1/-1}#tabs button{flex:1}}
+@media(max-width:620px){footer{gap:8px 12px;padding-block:9px 11px}#tabs{gap:6px}#tabs button{white-space:normal;padding:5px 6px 3px;font-size:14px;line-height:1.1;min-height:52px}button b{display:block;margin:0 0 1px;font-size:18px}#phone{display:none}#play{min-width:80px}}
+@media(max-height:480px){footer{padding-block:6px}button{min-height:44px}#beat{display:none}}
+</style>
+</head>
+<body>
+<main><section id="stage" aria-label="Opening animation"><h1>Kunafa Bites: three openings</h1><canvas id="art" role="img" aria-label="Animated version of the Kunafa Bites truck mural: people walk along an orange path from a golden dome to a dessert cart, with the New York skyline at night on the other side"></canvas><div id="load"></div></section></main>
+<footer>
+  <div id="tabs" role="group" aria-label="Choose an opening"></div>
+  <div class="time"><span id="beat" aria-live="off">&nbsp;</span><input id="seek" type="range" min="0" max="1000" value="0" aria-label="Move through the opening"></div>
+  <div class="act"><button id="play" type="button">Play</button><button id="phone" type="button" aria-pressed="false">Phone view</button></div>
+</footer>
+<script type="module" src="player.js"></script>
+</body>
+</html>
