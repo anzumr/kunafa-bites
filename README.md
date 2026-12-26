@@ -15,6 +15,12 @@ One page, drawn in the style of the truck: an opening that walks from the golden
 
 `npm run build` writes the site to `dist/`. Any static host can serve it. Set `SITE_URL` when building so link previews have a picture, and `BASE_PATH` if it lives in a folder.
 
+## Publishing
+
+Every push to `main` runs the quick checks and puts the site on GitHub Pages: https://anzumr.github.io/kunafa-bites/ (`.github/workflows/pages.yml`). The browser checks do not run there, so run `npm run test:e2e` before pushing. While `launched` is `false` in `src/config/site.ts`, the page asks search engines to stay away, but anyone with the address can open it.
+
+GitHub does not allow Pages as the permanent home of an online business, so move to a regular host at launch.
+
 ## Before it goes live
 
 Everything about the business is in `src/config/site.ts` and `src/config/menu.ts`. A value left `null` (or an empty price list) hides whatever depends on it. Still to confirm with the owner:
